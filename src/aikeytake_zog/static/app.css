@@ -158,20 +158,24 @@ aside h2 { display: flex; align-items: center; justify-content: space-between; m
 .tree summary::before { content: "▸"; color: var(--muted); width: 1.25rem; flex: none; text-align: center; font-size: 0.75rem; padding-top: 0.375rem; }
 .tree details[open] > summary::before { content: "▾"; }
 .tree .leaf { padding-left: 1.25rem; }
-.coll-row { display: flex; gap: 0.5rem; align-items: flex-start; flex: 1; min-width: 0; padding: 0.25rem 0.5rem; border-radius: var(--radius); }
+.coll-row { position: relative; display: flex; gap: 0.5rem; align-items: center; flex: 1; min-width: 0; padding: 0.25rem 1.75rem 0.25rem 0.5rem; border-radius: var(--radius); }
 .coll-row:hover, .coll-row:focus-within { background: var(--hover); }
 .coll-row:has(a.active) { background: var(--selected); }
-.coll-row a { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; text-decoration: none; color: var(--fg); }
+.coll-row a { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; color: var(--fg); }
 .coll-row a:hover { color: var(--accent); }
 .tree li a.active { font-weight: 650; color: var(--accent); }
-.coll-count { flex: none; text-align: right; min-width: 1.5rem; font-size: 0.75rem; padding-top: 0.125rem; font-variant-numeric: tabular-nums; }
-.coll-actions { flex: none; display: inline-flex; gap: 0.25rem; position: relative; }
+.coll-count { flex: none; text-align: right; min-width: 1.5rem; font-size: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.coll-actions { display: inline-flex; gap: 0.25rem; position: absolute; right: 0.25rem; top: 50%; transform: translateY(-50%); }
 .coll-more { color: var(--muted); width: 1rem; text-align: center; }
 .coll-actions button { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; border: 0; white-space: nowrap; }
-.coll-row:hover .coll-more, .coll-row:focus-within .coll-more { display: none; }
+/* hover/focus: the action buttons float over the right end of the row (they never take width from the name, so it cannot wrap or shift) */
+.coll-row:hover .coll-actions, .coll-row:focus-within .coll-actions { z-index: 2; background: var(--hover); border-radius: var(--radius); padding-left: 0.25rem; box-shadow: -0.5rem 0 0.5rem var(--hover); }
+.coll-row:has(a.active):hover .coll-actions, .coll-row:has(a.active):focus-within .coll-actions { background: var(--selected); box-shadow: -0.5rem 0 0.5rem var(--selected); }
 .coll-row:hover .coll-actions button, .coll-row:focus-within .coll-actions button { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding: 0 0.375rem; border: 1px solid var(--border); }
 .coll-row:hover .coll-actions button.danger, .coll-row:focus-within .coll-actions button.danger { border-color: var(--danger); }
 @media (max-width: 47.99rem), (hover: none) {
+  .coll-row { padding-right: 0.5rem; }
+  .coll-actions { position: static; transform: none; flex: none; }
   .coll-more { display: none; }
   .coll-actions button { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding: 0 0.375rem; border: 1px solid var(--border); color: var(--muted); background: transparent; }
   .coll-actions button.danger { color: var(--danger); border-color: var(--border); }
